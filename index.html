@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Love Portal - Nasrin ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Hind Siliguri', sans-serif; overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px; border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            width: 90%; max-width: 450px; position: relative;
+            z-index: 10;
+        }
+
+        .step { display: none; animation: fadeIn 0.8s ease; }
+        .step.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { color: #ff4d6d; font-size: 26px; margin-bottom: 15px; }
+        p { color: #444; font-size: 17px; margin-bottom: 20px; }
+
+        input {
+            width: 85%; padding: 12px; margin: 10px 0;
+            border: 2px solid #ffccd5; border-radius: 10px;
+            font-family: 'Hind Siliguri', sans-serif; font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 35px; font-size: 18px; border: none;
+            border-radius: 50px; cursor: pointer; transition: 0.4s;
+            font-weight: bold; margin-top: 15px;
+        }
+
+        .submit-btn { background: #ff4d6d; color: white; width: 90%; }
+        .save-btn { background: #28a745; color: white; margin-top: 10px; display: none; width: 90%; }
+        .yes-btn { background: #ff4d6d; color: white; }
+        .no-btn { background: #6c757d; color: white; position: absolute; cursor: pointer; }
+
+        .meter-container { background: #fff0f3; padding: 15px; border-radius: 20px; margin: 20px 0; }
+        .radio-option { display: block; text-align: left; padding: 8px; cursor: pointer; }
+
+        #youtube-player { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        
+        .save-status { color: #28a745; font-weight: bold; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="youtube-player">
+        <iframe id="player" width="1" height="1" 
+        src="https://www.youtube.com/embed/hWp-5G3Y2eI?enablejsapi=1&autoplay=0&loop=1&playlist=hWp-5G3Y2eI" 
+        frameborder="0" allow="autoplay"></iframe>
+    </div>
+
+    <div class="container">
+        
+        <div class="step active" id="step1">
+            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Lock.png" width="60">
+            <h1>নাসরিন, লগইন করো ❤️</h1>
+            <p>আমাদের স্পেশাল মেমোরি পোর্টালে স্বাগতম!</p>
+            <form onsubmit="event.preventDefault(); showSaveOption();">
+                <input type="text" placeholder="তোমার নাম (নাসরিন)" required id="userName">
+                <input type="password" placeholder="পাসওয়ার্ড (I Love You)" required>
+                <button type="submit" class="submit-btn" id="loginBtn">লগইন করো</button>
+                <button type="button" class="save-btn" id="saveBtn" onclick="saveData()">Save Your Information</button>
+                <p class="save-status" id="saveStatus">✅ সাকসেসফুলি সেভ হয়েছে!</p>
+            </form>
+        </div>
+
+        <div class="step" id="step2">
+            <h1>ক্ষমা কি করেছো নাসরিন?</h1>
+            <p>আমি প্রমিজ করছি আর কোনোদিন তোমাকে কাঁদতে দেবো না।</p>
+            <div style="height: 100px; position: relative; margin-top: 20px;">
+                <button class="yes-btn" onclick="nextStep(3)">যায়, ক্ষমা করলাম!</button>
+                <button class="no-btn" id="noBtn" onmouseover="moveNo()">একদম না!</button>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <h1>কতখানি ভালোবাসো আমাকে? ❤️</h1>
+            <div class="meter-container">
+                <label class="radio-option"><input type="radio" name="love"> ৮০%</label>
+                <label class="radio-option"><input type="radio" name="love"> ৯৯%</label>
+                <label class="radio-option"><input type="radio" name="love" id="finalLove"> ২০০% (জান এর চাইতেও বেশি)</label>
+            </div>
+            <button class="yes-btn" onclick="checkLove()">পরের সারপ্রাইজ</button>
+        </div>
+
+        <div class="step" id="step4">
+            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Smiling%20Face%20with%20Hearts.png" width="100">
+            <h1>আই লাভ ইউ সো মাচ, নাসরিন! ❤️</h1>
+            <p><i>"ভালোবাসবো বাসবো রে বন্ধু তোমায় যতনে..."</i></p>
+            <button class="yes-btn" onclick="finalCelebrate()">অনেক ভালোবাসা ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function showSaveOption() {
+            // লগইন বাটন হাইড করে সেভ বাটন দেখানো
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('saveBtn').style.display = 'block';
+            
+            // গান প্লে করা
+            var iframe = document.getElementById('player');
+            iframe.src += "&autoplay=1"; 
+        }
+
+        function saveData() {
+            document.getElementById('saveBtn').style.display = 'none';
+            document.getElementById('saveStatus').style.display = 'block';
+            
+            // ২ সেকেন্ড পর পরের ধাপে নিয়ে যাবে
+            setTimeout(() => {
+                nextStep(2);
+            }, 1500);
+            
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+
+        function nextStep(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + n).classList.add('active');
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.left = Math.random() * 70 + 'vw';
+            btn.style.top = Math.random() * 70 + 'vh';
+            btn.style.position = 'fixed';
+        }
+
+        function checkLove() {
+            if(document.getElementById('finalLove').checked) {
+                nextStep(4);
+                finalCelebrate();
+            } else {
+                alert('নাসরিন, ২০০% সিলেক্ট করো প্লিজ! 😜');
+            }
+        }
+
+        function finalCelebrate() {
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+              confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffffff'] });
+              confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ffffff'] });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
